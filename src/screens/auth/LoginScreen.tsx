@@ -3,7 +3,7 @@
  * User authentication with React Hook Form
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -13,15 +13,17 @@ import {
   Platform,
   TouchableOpacity,
   Image,
+  TextInput,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useForm, Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useAppDispatch, useAppSelector } from '../../store';
 import { loginUser, clearError } from '../../store/slices/authSlice';
-import { Button, Input, LanguageSwitcher } from '../../components/ui';
-import { Colors, Typography, Spacing, BorderRadius } from '../../theme';
+import { Button, LanguageSwitcher } from '../../components/ui';
+import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
 import { AuthStackParamList } from '../../navigation/types';
 
 type LoginNavigationProp = NativeStackNavigationProp<AuthStackParamList, 'Login'>;
@@ -36,6 +38,9 @@ const LoginScreen: React.FC = () => {
   const navigation = useNavigation<LoginNavigationProp>();
   const dispatch = useAppDispatch();
   const { isLoading, error } = useAppSelector((state) => state.auth);
+
+  // Refs for input focus management
+  const passwordInputRef = useRef<TextInput>(null);
 
   const {
     control,
@@ -105,19 +110,34 @@ const LoginScreen: React.FC = () => {
               },
             }}
             render={({ field: { onChange, onBlur, value } }) => (
-              <Input
-                label={t('auth.email')}
-                placeholder={t('auth.emailPlaceholder')}
-                leftIcon="mail-outline"
-                keyboardType="email-address"
-                autoCapitalize="none"
-                autoComplete="email"
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                error={errors.email?.message}
-                required
-              />
+              <View style={styles.inputContainer}>
+                <Text style={styles.inputLabel}>
+                  {t('auth.email')} <Text style={styles.required}>*</Text>
+                </Text>
+                <View style={[
+                  styles.inputWrapper,
+                  errors.email && styles.inputError
+                ]}>
+                  <Ionicons name="mail-outline" size={20} color={Colors.neutral[400]} style={styles.inputIcon} />
+                  <TextInput
+                    style={styles.input}
+                    placeholder={t('auth.emailPlaceholder')}
+                    placeholderTextColor={Colors.text.tertiary}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    autoComplete="email"
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onSubmitEditing={() => passwordInputRef.current?.focus()}
+                    value={value}
+                    onChangeText={onChange}
+                    onBlur={onBlur}
+                  />
+                </View>
+                {errors.email && (
+                  <Text style={styles.errorText}>{errors.email.message}</Text>
+                )}
+              </View>
             )}
           />
 
@@ -133,18 +153,34 @@ const LoginScreen: React.FC = () => {
               },
             }}
             render={({ field: { onChange, onBlur, value } }) => (
-              <Input
-                label={t('auth.password')}
-                placeholder={t('auth.passwordPlaceholder')}
-                leftIcon="lock-closed-outline"
-                secureTextEntry
-                autoComplete="password"
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                error={errors.password?.message}
-                required
-              />
+              <View style={styles.inputContainer}>
+                <Text style={styles.inputLabel}>
+                  {t('auth.password')} <Text style={styles.required}>*</Text>
+                </Text>
+                <View style={[
+                  styles.inputWrapper,
+                  errors.password && styles.inputError
+                ]}>
+                  <Ionicons name="lock-closed-outline" size={20} color={Colors.neutral[400]} style={styles.inputIcon} />
+                  <TextInput
+                    ref={passwordInputRef}
+                    style={styles.input}
+                    placeholder={t('auth.passwordPlaceholder')}
+                    placeholderTextColor={Colors.text.tertiary}
+                    secureTextEntry
+                    autoComplete="password"
+                    returnKeyType="done"
+                    blurOnSubmit={false}
+                    onSubmitEditing={handleSubmit(onSubmit)}
+                    value={value}
+                    onChangeText={onChange}
+                    onBlur={onBlur}
+                  />
+                </View>
+                {errors.password && (
+                  <Text style={styles.errorText}>{errors.password.message}</Text>
+                )}
+              </View>
             )}
           />
 
@@ -186,13 +222,13 @@ const LoginScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: Colors.background.secondary,
   },
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.xl,
-    paddingBottom: Spacing.xxl,
+    paddingBottom: Spacing['3xl'],
   },
   languageContainer: {
     alignItems: 'flex-end',
@@ -200,62 +236,105 @@ const styles = StyleSheet.create({
   },
   logoSection: {
     alignItems: 'center',
-    marginBottom: Spacing.xxl,
+    marginBottom: Spacing['2xl'],
   },
   logoPlaceholder: {
     width: 100,
     height: 100,
-    borderRadius: BorderRadius.round,
-    backgroundColor: Colors.primaryLight,
+    borderRadius: BorderRadius.full,
+    backgroundColor: Colors.primary[50],
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.base,
+    ...Shadows.md,
   },
   logoText: {
     fontSize: 48,
   },
   appName: {
-    fontSize: Typography.fontSize.xxxl,
-    fontWeight: '700',
-    color: Colors.primary,
+    fontSize: Typography.fontSize['3xl'],
+    fontWeight: '800',
+    color: Colors.primary[600],
     marginBottom: Spacing.xs,
+    letterSpacing: -0.5,
   },
   tagline: {
-    fontSize: Typography.fontSize.md,
-    color: Colors.textSecondary,
+    fontSize: Typography.fontSize.base,
+    color: Colors.text.secondary,
     textAlign: 'center',
+    fontWeight: '500',
   },
   formSection: {
-    backgroundColor: Colors.white,
-    borderRadius: BorderRadius.xl,
-    padding: Spacing.lg,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 4,
+    backgroundColor: Colors.background.elevated,
+    borderRadius: BorderRadius['2xl'],
+    padding: Spacing.xl,
+    ...Shadows.lg,
   },
   title: {
-    fontSize: Typography.fontSize.xxl,
+    fontSize: Typography.fontSize['2xl'],
     fontWeight: '700',
-    color: Colors.textPrimary,
+    color: Colors.text.primary,
     marginBottom: Spacing.xs,
+    letterSpacing: -0.3,
   },
   subtitle: {
-    fontSize: Typography.fontSize.md,
-    color: Colors.textSecondary,
-    marginBottom: Spacing.lg,
+    fontSize: Typography.fontSize.base,
+    color: Colors.text.secondary,
+    marginBottom: Spacing.xl,
   },
   errorContainer: {
-    backgroundColor: '#FFEBEE',
-    borderRadius: BorderRadius.medium,
-    padding: Spacing.md,
-    marginBottom: Spacing.md,
+    backgroundColor: Colors.errorLight,
+    borderRadius: BorderRadius.xl,
+    padding: Spacing.base,
+    marginBottom: Spacing.base,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: Colors.error,
   },
   errorText: {
     color: Colors.error,
     fontSize: Typography.fontSize.sm,
     textAlign: 'center',
+    fontWeight: '500',
+    flex: 1,
+  },
+  inputContainer: {
+    marginBottom: Spacing.base,
+  },
+  inputLabel: {
+    fontSize: Typography.fontSize.sm,
+    fontWeight: '600',
+    color: Colors.text.secondary,
+    marginBottom: Spacing.sm,
+    letterSpacing: 0.2,
+  },
+  required: {
+    color: Colors.error,
+  },
+  inputWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1.5,
+    borderColor: Colors.border.light,
+    borderRadius: BorderRadius.xl,
+    backgroundColor: Colors.background.secondary,
+    minHeight: 52,
+    paddingHorizontal: Spacing.base,
+  },
+  inputError: {
+    borderColor: Colors.error,
+    backgroundColor: Colors.errorLight,
+  },
+  inputIcon: {
+    marginRight: Spacing.md,
+  },
+  input: {
+    flex: 1,
+    fontSize: Typography.fontSize.base,
+    color: Colors.text.primary,
+    paddingVertical: Spacing.md,
+    fontWeight: '400',
   },
   forgotPassword: {
     alignSelf: 'flex-end',
@@ -263,26 +342,27 @@ const styles = StyleSheet.create({
     padding: Spacing.xs,
   },
   forgotPasswordText: {
-    color: Colors.primary,
+    color: Colors.primary[600],
     fontSize: Typography.fontSize.sm,
-    fontWeight: '500',
+    fontWeight: '600',
   },
   loginButton: {
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.xl,
   },
   registerContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    paddingVertical: Spacing.sm,
   },
   registerText: {
-    color: Colors.textSecondary,
-    fontSize: Typography.fontSize.md,
+    color: Colors.text.secondary,
+    fontSize: Typography.fontSize.base,
   },
   registerLink: {
-    color: Colors.primary,
-    fontSize: Typography.fontSize.md,
-    fontWeight: '600',
+    color: Colors.primary[600],
+    fontSize: Typography.fontSize.base,
+    fontWeight: '700',
     marginLeft: Spacing.xs,
   },
 });

@@ -1,6 +1,6 @@
 /**
- * Card Component
- * Themed card container with shadow
+ * Card Component - Premium Modern Design
+ * Themed card container with refined shadows and animations
  */
 
 import React from 'react';
@@ -15,7 +15,7 @@ import { Colors, Spacing, BorderRadius, Shadows } from '../../theme';
 
 interface CardProps {
   children: React.ReactNode;
-  variant?: 'elevated' | 'outlined' | 'flat';
+  variant?: 'elevated' | 'outlined' | 'flat' | 'glass';
   padding?: 'none' | 'small' | 'medium' | 'large';
   style?: ViewStyle;
   onPress?: () => void;
@@ -40,20 +40,28 @@ const Card: React.FC<CardProps> = ({
       case 'elevated':
         return {
           ...baseStyle,
-          backgroundColor: Colors.white,
-          ...Shadows.medium,
+          backgroundColor: Colors.background.elevated,
+          ...Shadows.md,
         };
       case 'outlined':
         return {
           ...baseStyle,
-          backgroundColor: Colors.white,
+          backgroundColor: Colors.background.primary,
           borderWidth: 1,
-          borderColor: Colors.border,
+          borderColor: Colors.border.light,
         };
       case 'flat':
         return {
           ...baseStyle,
-          backgroundColor: Colors.background,
+          backgroundColor: Colors.background.secondary,
+        };
+      case 'glass':
+        return {
+          ...baseStyle,
+          backgroundColor: 'rgba(255, 255, 255, 0.9)',
+          ...Shadows.sm,
+          borderWidth: 1,
+          borderColor: 'rgba(255, 255, 255, 0.5)',
         };
       default:
         return baseStyle;
@@ -79,20 +87,20 @@ const Card: React.FC<CardProps> = ({
 
 const styles = StyleSheet.create({
   base: {
-    borderRadius: BorderRadius.large,
+    borderRadius: BorderRadius['2xl'],
     overflow: 'hidden',
   },
   nonePadding: {
     padding: 0,
   },
   smallPadding: {
-    padding: Spacing.sm,
-  },
-  mediumPadding: {
     padding: Spacing.md,
   },
+  mediumPadding: {
+    padding: Spacing.base,
+  },
   largePadding: {
-    padding: Spacing.lg,
+    padding: Spacing.xl,
   },
 });
 

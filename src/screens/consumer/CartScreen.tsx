@@ -52,7 +52,7 @@ const CartScreen: React.FC = () => {
       <Card variant="elevated" padding="medium" style={styles.cartItem}>
         <View style={styles.itemRow}>
           <Image
-            source={{ uri: item.product.image }}
+            source={{ uri: item.product.imageUrl || 'https://via.placeholder.com/100?text=No+Image' }}
             style={styles.itemImage}
           />
           <View style={styles.itemDetails}>
@@ -75,7 +75,7 @@ const CartScreen: React.FC = () => {
               onPress={() => dispatch(decrementQuantity(item.product._id))}
               accessibilityLabel="Decrease quantity"
             >
-              <Ionicons name="remove" size={18} color={Colors.primary} />
+              <Ionicons name="remove" size={18} color={Colors.primary[500]} />
             </TouchableOpacity>
             <Text style={styles.quantity}>{item.quantity}</Text>
             <TouchableOpacity
@@ -183,144 +183,155 @@ const CartScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: Colors.background.secondary,
   },
   listContent: {
     flexGrow: 1,
-    padding: Spacing.md,
+    padding: Spacing.lg,
   },
   cartItem: {
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.base,
   },
   itemRow: {
     flexDirection: 'row',
-    marginBottom: Spacing.sm,
+    marginBottom: Spacing.md,
   },
   itemImage: {
-    width: 80,
-    height: 80,
-    borderRadius: BorderRadius.medium,
-    backgroundColor: Colors.backgroundSecondary,
+    width: 88,
+    height: 88,
+    borderRadius: BorderRadius.xl,
+    backgroundColor: Colors.neutral[100],
   },
   itemDetails: {
     flex: 1,
-    marginLeft: Spacing.md,
+    marginLeft: Spacing.base,
     justifyContent: 'center',
   },
   itemName: {
-    fontSize: Typography.fontSize.md,
+    fontSize: Typography.fontSize.base,
     fontWeight: '600',
-    color: Colors.textPrimary,
-    marginBottom: 4,
+    color: Colors.text.primary,
+    marginBottom: Spacing.xs,
+    letterSpacing: -0.2,
   },
   itemPrice: {
     fontSize: Typography.fontSize.sm,
-    color: Colors.primary,
+    color: Colors.primary[600],
     fontWeight: '600',
   },
   farmerName: {
     fontSize: Typography.fontSize.xs,
-    color: Colors.textMuted,
-    marginTop: 4,
+    color: Colors.text.tertiary,
+    marginTop: Spacing.xs,
+    fontWeight: '500',
   },
   itemFooter: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     borderTopWidth: 1,
-    borderTopColor: Colors.border,
-    paddingTop: Spacing.sm,
+    borderTopColor: Colors.border.light,
+    paddingTop: Spacing.md,
     marginTop: Spacing.xs,
   },
   quantityControls: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.backgroundSecondary,
-    borderRadius: BorderRadius.medium,
+    backgroundColor: Colors.background.secondary,
+    borderRadius: BorderRadius.xl,
     padding: 4,
+    borderWidth: 1,
+    borderColor: Colors.border.light,
   },
   quantityButton: {
-    width: 32,
-    height: 32,
-    borderRadius: BorderRadius.small,
-    backgroundColor: Colors.white,
+    width: 36,
+    height: 36,
+    borderRadius: BorderRadius.lg,
+    backgroundColor: Colors.background.elevated,
     justifyContent: 'center',
     alignItems: 'center',
   },
   quantityButtonDisabled: {
-    backgroundColor: Colors.backgroundSecondary,
+    backgroundColor: Colors.neutral[100],
   },
   quantity: {
-    fontSize: Typography.fontSize.md,
-    fontWeight: '600',
-    color: Colors.textPrimary,
-    minWidth: 32,
+    fontSize: Typography.fontSize.base,
+    fontWeight: '700',
+    color: Colors.text.primary,
+    minWidth: 36,
     textAlign: 'center',
   },
   itemTotal: {
     fontSize: Typography.fontSize.lg,
     fontWeight: '700',
-    color: Colors.textPrimary,
+    color: Colors.text.primary,
+    letterSpacing: -0.3,
   },
   removeButton: {
-    padding: Spacing.xs,
+    padding: Spacing.sm,
+    backgroundColor: Colors.errorLight,
+    borderRadius: BorderRadius.lg,
   },
   footer: {
-    marginTop: Spacing.md,
+    marginTop: Spacing.base,
   },
   clearButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: Spacing.sm,
-    marginBottom: Spacing.md,
+    padding: Spacing.md,
+    marginBottom: Spacing.base,
+    backgroundColor: Colors.errorLight,
+    borderRadius: BorderRadius.xl,
   },
   clearButtonText: {
     fontSize: Typography.fontSize.sm,
     color: Colors.error,
-    marginLeft: Spacing.xs,
-    fontWeight: '500',
+    marginLeft: Spacing.sm,
+    fontWeight: '600',
   },
   summaryCard: {
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.base,
   },
   summaryRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: Spacing.sm,
+    marginBottom: Spacing.md,
   },
   summaryLabel: {
-    fontSize: Typography.fontSize.md,
-    color: Colors.textSecondary,
-  },
-  summaryValue: {
-    fontSize: Typography.fontSize.md,
-    color: Colors.textPrimary,
+    fontSize: Typography.fontSize.base,
+    color: Colors.text.secondary,
     fontWeight: '500',
   },
-  deliveryFree: {
-    fontSize: Typography.fontSize.md,
-    color: Colors.success,
+  summaryValue: {
+    fontSize: Typography.fontSize.base,
+    color: Colors.text.primary,
     fontWeight: '600',
+  },
+  deliveryFree: {
+    fontSize: Typography.fontSize.base,
+    color: Colors.success,
+    fontWeight: '700',
   },
   divider: {
     height: 1,
-    backgroundColor: Colors.border,
-    marginVertical: Spacing.sm,
+    backgroundColor: Colors.border.light,
+    marginVertical: Spacing.md,
   },
   totalLabel: {
     fontSize: Typography.fontSize.lg,
-    fontWeight: '600',
-    color: Colors.textPrimary,
+    fontWeight: '700',
+    color: Colors.text.primary,
   },
   totalValue: {
     fontSize: Typography.fontSize.xl,
-    fontWeight: '700',
-    color: Colors.primary,
+    fontWeight: '800',
+    color: Colors.primary[600],
+    letterSpacing: -0.5,
   },
   checkoutButton: {
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.xl,
   },
 });
 

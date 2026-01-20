@@ -1,220 +1,169 @@
 /**
- * Custom Input Component
- * Themed text input with label, error, and icon support
+ * Input Component - Premium Modern Design
+ * Reusable text input with label, error handling, and icons
  */
 
-import React, { forwardRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
   View,
-  TextInput,
   Text,
+  TextInput,
   StyleSheet,
-  TouchableOpacity,
   TextInputProps,
   ViewStyle,
+  Animated,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors, Typography, Spacing, BorderRadius, ComponentStyles } from '../../theme';
+import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
 
 interface InputProps extends TextInputProps {
   label?: string;
   error?: string;
-  helperText?: string;
   leftIcon?: keyof typeof Ionicons.glyphMap;
   rightIcon?: keyof typeof Ionicons.glyphMap;
-  onRightIconPress?: () => void;
   containerStyle?: ViewStyle;
-  required?: boolean;
+  disabled?: boolean;
 }
 
-const Input = forwardRef<TextInput, InputProps>(
-  (
-    {
-      label,
-      error,
-      helperText,
-      leftIcon,
-      rightIcon,
-      onRightIconPress,
-      containerStyle,
-      required = false,
-      secureTextEntry,
-      style,
-      ...props
-    },
-    ref
-  ) => {
-    const [isFocused, setIsFocused] = useState(false);
-    const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+const Input: React.FC<InputProps> = ({
+  label,
+  error,
+  leftIcon,
+  rightIcon,
+  containerStyle,
+  disabled = false,
+  style,
+  onFocus,
+  onBlur,
+  ...props
+}) => {
+  const [isFocused, setIsFocused] = useState(false);
 
-    const handleFocus = (e: any) => {
-      setIsFocused(true);
-      props.onFocus?.(e);
-    };
+  const handleFocus = (e: any) => {
+    setIsFocused(true);
+    onFocus?.(e);
+  };
 
-    const handleBlur = (e: any) => {
-      setIsFocused(false);
-      props.onBlur?.(e);
-    };
+  const handleBlur = (e: any) => {
+    setIsFocused(false);
+    onBlur?.(e);
+  };
 
-    const togglePasswordVisibility = () => {
-      setIsPasswordVisible(!isPasswordVisible);
-    };
-
-    const getBorderColor = () => {
-      if (error) return Colors.error;
-      if (isFocused) return Colors.primary;
-      return Colors.border;
-    };
-
-    const isPasswordField = secureTextEntry !== undefined;
-
-    return (
-      <View style={[styles.container, containerStyle]}>
-        {label && (
-          <View style={styles.labelContainer}>
-            <Text style={styles.label}>{label}</Text>
-            {required && <Text style={styles.required}> *</Text>}
-          </View>
-        )}
-        <View
-          style={[
-            styles.inputContainer,
-            { borderColor: getBorderColor() },
-            isFocused && styles.inputFocused,
-            error && styles.inputError,
-          ]}
-        >
-          {leftIcon && (
-            <Ionicons
-              name={leftIcon}
-              size={20}
-              color={isFocused ? Colors.primary : Colors.textMuted}
-              style={styles.leftIcon}
-            />
-          )}
-          <TextInput
-            ref={ref}
-            style={[
-              styles.input,
-              leftIcon && styles.inputWithLeftIcon,
-              (rightIcon || isPasswordField) && styles.inputWithRightIcon,
-              style,
-            ]}
-            placeholderTextColor={Colors.textMuted}
-            onFocus={handleFocus}
-            onBlur={handleBlur}
-            secureTextEntry={isPasswordField && !isPasswordVisible}
-            accessibilityLabel={label}
-            accessibilityHint={helperText}
-            {...props}
+  return (
+    <View style={[styles.container, containerStyle]}>
+      {label && <Text style={styles.label}>{label}</Text>}
+      <View 
+        style={[
+          styles.inputContainer, 
+          isFocused && styles.inputFocused,
+          error && styles.inputError, 
+          disabled && styles.inputDisabled
+        ]}
+      >
+        {leftIcon && (
+          <Ionicons
+            name={leftIcon}
+            size={20}
+            color={error ? Colors.error : isFocused ? Colors.primary[500] : Colors.neutral[400]}
+            style={styles.leftIcon}
           />
-          {isPasswordField ? (
-            <TouchableOpacity
-              onPress={togglePasswordVisibility}
-              style={styles.rightIconButton}
-              accessibilityLabel={isPasswordVisible ? 'Hide password' : 'Show password'}
-            >
-              <Ionicons
-                name={isPasswordVisible ? 'eye-off-outline' : 'eye-outline'}
-                size={20}
-                color={Colors.textMuted}
-              />
-            </TouchableOpacity>
-          ) : rightIcon ? (
-            <TouchableOpacity
-              onPress={onRightIconPress}
-              style={styles.rightIconButton}
-              disabled={!onRightIconPress}
-            >
-              <Ionicons
-                name={rightIcon}
-                size={20}
-                color={isFocused ? Colors.primary : Colors.textMuted}
-              />
-            </TouchableOpacity>
-          ) : null}
-        </View>
-        {error ? (
-          <Text style={styles.errorText}>{error}</Text>
-        ) : helperText ? (
-          <Text style={styles.helperText}>{helperText}</Text>
-        ) : null}
+        )}
+        <TextInput
+          style={[
+            styles.input,
+            leftIcon && styles.inputWithLeftIcon,
+            rightIcon && styles.inputWithRightIcon,
+            style,
+          ]}
+          placeholderTextColor={Colors.neutral[400]}
+          editable={!disabled}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+          {...props}
+        />
+        {rightIcon && (
+          <Ionicons
+            name={rightIcon}
+            size={20}
+            color={error ? Colors.error : isFocused ? Colors.primary[500] : Colors.neutral[400]}
+            style={styles.rightIcon}
+          />
+        )}
       </View>
-    );
-  }
-);
-
-Input.displayName = 'Input';
+      {error && (
+        <View style={styles.errorContainer}>
+          <Ionicons name="alert-circle" size={14} color={Colors.error} />
+          <Text style={styles.errorText}>{error}</Text>
+        </View>
+      )}
+    </View>
+  );
+};
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: Spacing.md,
-  },
-  labelContainer: {
-    flexDirection: 'row',
-    marginBottom: Spacing.xs,
+    marginBottom: Spacing.base,
   },
   label: {
     fontSize: Typography.fontSize.sm,
-    fontWeight: '500',
-    color: Colors.textSecondary,
-  },
-  required: {
-    color: Colors.error,
-    fontSize: Typography.fontSize.sm,
+    fontWeight: '600',
+    color: Colors.text.secondary,
+    marginBottom: Spacing.sm,
+    letterSpacing: 0.2,
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: Colors.background.secondary,
     borderWidth: 1.5,
-    borderRadius: BorderRadius.medium,
-    backgroundColor: Colors.white,
-    minHeight: ComponentStyles.input.minHeight,
+    borderColor: Colors.border.light,
+    borderRadius: BorderRadius.xl,
+    minHeight: 52,
+    ...Shadows.xs,
   },
   inputFocused: {
-    borderWidth: 2,
-    shadowColor: Colors.primary,
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-    elevation: 2,
+    borderColor: Colors.primary[500],
+    backgroundColor: Colors.background.primary,
+    ...Shadows.sm,
   },
   inputError: {
     borderColor: Colors.error,
+    backgroundColor: Colors.errorLight,
+  },
+  inputDisabled: {
+    backgroundColor: Colors.neutral[100],
+    opacity: 0.7,
   },
   input: {
     flex: 1,
-    paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.sm,
-    fontSize: Typography.fontSize.md,
-    color: Colors.textPrimary,
+    fontSize: Typography.fontSize.base,
+    color: Colors.text.primary,
+    paddingHorizontal: Spacing.base,
+    paddingVertical: Spacing.md,
+    fontWeight: '400',
   },
   inputWithLeftIcon: {
-    paddingLeft: 0,
+    paddingLeft: Spacing.sm,
   },
   inputWithRightIcon: {
-    paddingRight: 0,
+    paddingRight: Spacing.sm,
   },
   leftIcon: {
-    paddingLeft: Spacing.md,
+    marginLeft: Spacing.base,
   },
-  rightIconButton: {
-    padding: Spacing.md,
-    minHeight: 48,
-    minWidth: 48,
-    justifyContent: 'center',
+  rightIcon: {
+    marginRight: Spacing.base,
+  },
+  errorContainer: {
+    flexDirection: 'row',
     alignItems: 'center',
+    marginTop: Spacing.xs,
   },
   errorText: {
-    marginTop: Spacing.xs,
-    fontSize: Typography.fontSize.sm,
+    fontSize: Typography.fontSize.xs,
     color: Colors.error,
-  },
-  helperText: {
-    marginTop: Spacing.xs,
-    fontSize: Typography.fontSize.sm,
-    color: Colors.textMuted,
+    marginLeft: Spacing.xs,
+    fontWeight: '500',
   },
 });
 

@@ -1,6 +1,6 @@
 /**
- * Custom Button Component
- * Themed button with multiple variants
+ * Button Component - Premium Modern Design
+ * Themed button with multiple variants, sizes, and states
  */
 
 import React from 'react';
@@ -12,8 +12,9 @@ import {
   ViewStyle,
   TextStyle,
   TouchableOpacityProps,
+  View,
 } from 'react-native';
-import { Colors, Typography, Spacing, BorderRadius, Shadows, ComponentStyles } from '../../theme';
+import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
 
 interface ButtonProps extends TouchableOpacityProps {
   title: string;
@@ -49,20 +50,20 @@ const Button: React.FC<ButtonProps> = ({
       case 'primary':
         return {
           ...baseStyle,
-          backgroundColor: isDisabled ? Colors.disabled : Colors.primary,
-          ...Shadows.small,
+          backgroundColor: isDisabled ? Colors.neutral[200] : Colors.primary[500],
+          ...(isDisabled ? {} : Shadows.md),
         };
       case 'secondary':
         return {
           ...baseStyle,
-          backgroundColor: isDisabled ? Colors.disabled : Colors.secondary,
+          backgroundColor: isDisabled ? Colors.neutral[100] : Colors.primary[50],
         };
       case 'outline':
         return {
           ...baseStyle,
           backgroundColor: 'transparent',
-          borderWidth: 2,
-          borderColor: isDisabled ? Colors.disabled : Colors.primary,
+          borderWidth: 1.5,
+          borderColor: isDisabled ? Colors.neutral[300] : Colors.primary[500],
         };
       case 'ghost':
         return {
@@ -72,8 +73,8 @@ const Button: React.FC<ButtonProps> = ({
       case 'danger':
         return {
           ...baseStyle,
-          backgroundColor: isDisabled ? Colors.disabled : Colors.error,
-          ...Shadows.small,
+          backgroundColor: isDisabled ? Colors.neutral[200] : Colors.error,
+          ...(isDisabled ? {} : Shadows.md),
         };
       default:
         return baseStyle;
@@ -88,17 +89,21 @@ const Button: React.FC<ButtonProps> = ({
 
     switch (variant) {
       case 'primary':
-      case 'secondary':
       case 'danger':
         return {
           ...baseTextStyle,
-          color: isDisabled ? Colors.textMuted : Colors.white,
+          color: isDisabled ? Colors.neutral[400] : Colors.white,
+        };
+      case 'secondary':
+        return {
+          ...baseTextStyle,
+          color: isDisabled ? Colors.neutral[400] : Colors.primary[600],
         };
       case 'outline':
       case 'ghost':
         return {
           ...baseTextStyle,
-          color: isDisabled ? Colors.disabled : Colors.primary,
+          color: isDisabled ? Colors.neutral[400] : Colors.primary[600],
         };
       default:
         return baseTextStyle;
@@ -106,8 +111,8 @@ const Button: React.FC<ButtonProps> = ({
   };
 
   const getLoaderColor = () => {
-    if (variant === 'outline' || variant === 'ghost') {
-      return Colors.primary;
+    if (variant === 'outline' || variant === 'ghost' || variant === 'secondary') {
+      return Colors.primary[500];
     }
     return Colors.white;
   };
@@ -120,21 +125,21 @@ const Button: React.FC<ButtonProps> = ({
         style,
       ]}
       disabled={isDisabled}
-      activeOpacity={0.7}
+      activeOpacity={0.8}
       accessibilityRole="button"
       accessibilityState={{ disabled: isDisabled }}
       {...props}
     >
       {loading ? (
-        <ActivityIndicator color={getLoaderColor()} />
+        <ActivityIndicator color={getLoaderColor()} size="small" />
       ) : (
-        <>
-          {leftIcon && <>{leftIcon}</>}
+        <View style={styles.contentContainer}>
+          {leftIcon && <View style={styles.leftIconContainer}>{leftIcon}</View>}
           <Text style={[getTextStyle(), leftIcon && styles.textWithLeftIcon, rightIcon && styles.textWithRightIcon]}>
             {title}
           </Text>
-          {rightIcon && <>{rightIcon}</>}
-        </>
+          {rightIcon && <View style={styles.rightIconContainer}>{rightIcon}</View>}
+        </View>
       )}
     </TouchableOpacity>
   );
@@ -145,46 +150,59 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: BorderRadius.medium,
+    borderRadius: BorderRadius.xl,
   },
   fullWidth: {
     width: '100%',
   },
+  contentContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  leftIconContainer: {
+    marginRight: Spacing.sm,
+  },
+  rightIconContainer: {
+    marginLeft: Spacing.sm,
+  },
   // Button sizes
   smallButton: {
-    paddingVertical: Spacing.xs,
-    paddingHorizontal: Spacing.md,
-    minHeight: 36,
+    paddingVertical: Spacing.sm,
+    paddingHorizontal: Spacing.base,
+    minHeight: 40,
+    borderRadius: BorderRadius.lg,
   },
   mediumButton: {
-    paddingVertical: Spacing.sm,
-    paddingHorizontal: Spacing.lg,
-    minHeight: ComponentStyles.button.minHeight,
+    paddingVertical: Spacing.md + 2,
+    paddingHorizontal: Spacing.xl,
+    minHeight: 52,
   },
   largeButton: {
-    paddingVertical: Spacing.md,
-    paddingHorizontal: Spacing.xl,
-    minHeight: 56,
+    paddingVertical: Spacing.base,
+    paddingHorizontal: Spacing['2xl'],
+    minHeight: 58,
   },
   // Text styles
   text: {
     fontWeight: '600',
     textAlign: 'center',
+    letterSpacing: 0.3,
   },
   smallText: {
     fontSize: Typography.fontSize.sm,
   },
   mediumText: {
-    fontSize: Typography.fontSize.md,
+    fontSize: Typography.fontSize.base,
   },
   largeText: {
     fontSize: Typography.fontSize.lg,
   },
   textWithLeftIcon: {
-    marginLeft: Spacing.xs,
+    marginLeft: 0,
   },
   textWithRightIcon: {
-    marginRight: Spacing.xs,
+    marginRight: 0,
   },
 });
 

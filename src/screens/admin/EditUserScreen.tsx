@@ -27,9 +27,19 @@ const EditUserScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
-  content: { padding: Spacing.lg },
-  text: { fontSize: Typography.fontSize.md, color: Colors.textSecondary },
+  container: { 
+    flex: 1, 
+    backgroundColor: Colors.background.secondary,
+  },
+  content: { 
+    padding: Spacing.lg,
+  },
+  text: { 
+    fontSize: Typography.fontSize.lg, 
+    color: Colors.text.secondary,
+    fontWeight: '500',
+    letterSpacing: -0.2,
+  },
 });
 
 export default EditUserScreen;

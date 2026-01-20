@@ -4,10 +4,12 @@
  */
 
 import React from 'react';
+import { Platform } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AdminStackParamList, AdminTabParamList } from './types';
 import { Colors, Typography } from '../theme';
 
@@ -25,6 +27,7 @@ const Stack = createNativeStackNavigator<AdminStackParamList>();
 
 const AdminTabs: React.FC = () => {
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
 
   return (
     <Tab.Navigator
@@ -55,9 +58,10 @@ const AdminTabs: React.FC = () => {
         tabBarActiveTintColor: Colors.primary[500],
         tabBarInactiveTintColor: Colors.text.tertiary,
         tabBarStyle: {
-          height: 60,
-          paddingBottom: 8,
+          height: 60 + insets.bottom,
+          paddingBottom: insets.bottom > 0 ? insets.bottom : 8,
           paddingTop: 8,
+          backgroundColor: Colors.background.primary,
         },
         tabBarLabelStyle: {
           fontSize: Typography.fontSize.xs,

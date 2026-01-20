@@ -98,6 +98,7 @@ const uiSlice = createSlice({
     ) => {
       state.userLocation = action.payload;
       state.locationError = null;
+      state.isLocationLoading = false;
     },
 
     setLocationLoading: (state, action: PayloadAction<boolean>) => {

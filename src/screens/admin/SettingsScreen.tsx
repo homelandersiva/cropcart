@@ -313,7 +313,7 @@ const SettingsScreen: React.FC = () => {
         <View style={styles.appInfo}>
           <Text style={styles.appName}>CropCart Admin</Text>
           <Text style={styles.appVersion}>Version 1.0.0</Text>
-          <Text style={styles.appCopyright}>© 2024 CropCart. All rights reserved.</Text>
+          <Text style={styles.appCopyright}>© 2026 CropCart. All rights reserved.</Text>
         </View>
 
         <View style={styles.bottomSpacer} />
@@ -334,71 +334,72 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
   },
   profileCard: {
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.xl,
   },
   profileHeader: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   profileAvatar: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    width: 72,
+    height: 72,
+    borderRadius: 22,
     backgroundColor: Colors.primary[50],
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: Spacing.md,
+    marginRight: Spacing.lg,
   },
   profileInfo: {
     flex: 1,
   },
   profileName: {
-    fontSize: Typography.fontSize.lg,
-    fontWeight: '600',
+    fontSize: Typography.fontSize.xl,
+    fontWeight: '700',
     color: Colors.text.primary,
-    marginBottom: 2,
+    marginBottom: 4,
+    letterSpacing: -0.3,
   },
   profileEmail: {
-    fontSize: Typography.fontSize.sm,
+    fontSize: Typography.fontSize.base,
     color: Colors.text.secondary,
-    marginBottom: Spacing.xs,
+    marginBottom: Spacing.sm,
   },
   profileBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.secondary[100],
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: 2,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 4,
     borderRadius: BorderRadius.full,
     alignSelf: 'flex-start',
   },
   profileBadgeText: {
-    fontSize: Typography.fontSize.xs,
+    fontSize: Typography.fontSize.sm,
     color: Colors.secondary[700],
-    fontWeight: '500',
-    marginLeft: 4,
+    fontWeight: '600',
+    marginLeft: 6,
   },
   sectionTitle: {
     fontSize: Typography.fontSize.sm,
-    fontWeight: '600',
+    fontWeight: '700',
     color: Colors.text.tertiary,
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
-    marginBottom: Spacing.sm,
-    marginTop: Spacing.md,
+    letterSpacing: 0.8,
+    marginBottom: Spacing.md,
+    marginTop: Spacing.lg,
   },
   settingsCard: {
-    marginBottom: Spacing.sm,
+    marginBottom: Spacing.md,
   },
   settingsItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: Spacing.sm,
+    paddingVertical: Spacing.md,
   },
   settingsIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 48,
+    height: 48,
+    borderRadius: 14,
     backgroundColor: Colors.primary[50],
     alignItems: 'center',
     justifyContent: 'center',
@@ -412,8 +413,9 @@ const styles = StyleSheet.create({
   },
   settingsTitle: {
     fontSize: Typography.fontSize.base,
-    fontWeight: '500',
+    fontWeight: '600',
     color: Colors.text.primary,
+    letterSpacing: -0.2,
   },
   settingsTitleDanger: {
     color: Colors.error,
@@ -421,12 +423,12 @@ const styles = StyleSheet.create({
   settingsSubtitle: {
     fontSize: Typography.fontSize.sm,
     color: Colors.text.tertiary,
-    marginTop: 2,
+    marginTop: 4,
   },
   divider: {
     height: 1,
     backgroundColor: Colors.border.light,
-    marginLeft: 56,
+    marginLeft: 64,
   },
   languageSection: {
     flexDirection: 'row',
@@ -443,18 +445,20 @@ const styles = StyleSheet.create({
   },
   appInfo: {
     alignItems: 'center',
-    paddingVertical: Spacing.xl,
+    paddingVertical: Spacing['2xl'],
   },
   appName: {
-    fontSize: Typography.fontSize.lg,
-    fontWeight: '600',
+    fontSize: Typography.fontSize.xl,
+    fontWeight: '700',
     color: Colors.text.primary,
-    marginBottom: 4,
+    marginBottom: 6,
+    letterSpacing: -0.3,
   },
   appVersion: {
-    fontSize: Typography.fontSize.sm,
+    fontSize: Typography.fontSize.base,
     color: Colors.text.tertiary,
-    marginBottom: Spacing.xs,
+    marginBottom: Spacing.sm,
+    fontWeight: '500',
   },
   appCopyright: {
     fontSize: Typography.fontSize.xs,

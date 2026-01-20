@@ -95,13 +95,7 @@ export const getPendingApprovals = async (params?: {
   limit?: number;
   search?: string;
 }): Promise<UsersResponse> => {
-  const response = await api.get('/admin/users', {
-    params: {
-      ...params,
-      role: 'farmer',
-      isApproved: false,
-    },
-  });
+  const response = await api.get('/admin/users/pending-approvals', { params });
   return response.data;
 };
 
@@ -125,7 +119,7 @@ export const approveFarmer = async (userId: string): Promise<UserResponse> => {
  * Reject a farmer (block them)
  */
 export const rejectFarmer = async (userId: string): Promise<UserResponse> => {
-  const response = await api.put(`/admin/users/${userId}/block`);
+  const response = await api.put(`/admin/users/${userId}/reject`);
   return response.data;
 };
 

@@ -1,6 +1,6 @@
 /**
- * Badge Component
- * Status badges and labels
+ * Badge Component - Premium Modern Design
+ * Status badges and labels with refined styles
  */
 
 import React from 'react';
@@ -30,19 +30,19 @@ const Badge: React.FC<BadgeProps> = ({
   const getVariantColors = () => {
     switch (variant) {
       case 'primary':
-        return { bg: Colors.primaryLight, text: Colors.primary, border: Colors.primary };
+        return { bg: Colors.primary[50], text: Colors.primary[700], border: Colors.primary[500] };
       case 'secondary':
-        return { bg: Colors.backgroundSecondary, text: Colors.textSecondary, border: Colors.textSecondary };
+        return { bg: Colors.neutral[100], text: Colors.neutral[600], border: Colors.neutral[400] };
       case 'success':
-        return { bg: '#E8F5E9', text: Colors.success, border: Colors.success };
+        return { bg: Colors.successLight, text: '#059669', border: Colors.success };
       case 'warning':
-        return { bg: '#FFF3E0', text: Colors.warning, border: Colors.warning };
+        return { bg: Colors.warningLight, text: '#D97706', border: Colors.warning };
       case 'error':
-        return { bg: '#FFEBEE', text: Colors.error, border: Colors.error };
+        return { bg: Colors.errorLight, text: '#DC2626', border: Colors.error };
       case 'info':
-        return { bg: '#E3F2FD', text: Colors.info, border: Colors.info };
+        return { bg: Colors.infoLight, text: '#2563EB', border: Colors.info };
       default:
-        return { bg: Colors.primaryLight, text: Colors.primary, border: Colors.primary };
+        return { bg: Colors.primary[50], text: Colors.primary[700], border: Colors.primary[500] };
     }
   };
 
@@ -58,7 +58,7 @@ const Badge: React.FC<BadgeProps> = ({
       return {
         ...baseStyle,
         backgroundColor: 'transparent',
-        borderWidth: 1,
+        borderWidth: 1.5,
         borderColor: colors.border,
       };
     }
@@ -86,34 +86,35 @@ const Badge: React.FC<BadgeProps> = ({
 
 const styles = StyleSheet.create({
   base: {
-    borderRadius: BorderRadius.round,
+    borderRadius: BorderRadius.full,
     alignSelf: 'flex-start',
   },
   // Badge sizes
   smallBadge: {
-    paddingVertical: 2,
-    paddingHorizontal: Spacing.xs,
-  },
-  mediumBadge: {
-    paddingVertical: Spacing.xs,
+    paddingVertical: Spacing['2xs'] + 1,
     paddingHorizontal: Spacing.sm,
   },
-  largeBadge: {
-    paddingVertical: Spacing.xs,
+  mediumBadge: {
+    paddingVertical: Spacing.xs + 1,
     paddingHorizontal: Spacing.md,
+  },
+  largeBadge: {
+    paddingVertical: Spacing.sm,
+    paddingHorizontal: Spacing.base,
   },
   // Text styles
   text: {
     fontWeight: '600',
+    letterSpacing: 0.2,
   },
   smallText: {
-    fontSize: Typography.fontSize.xs,
+    fontSize: Typography.fontSize.xs - 1,
   },
   mediumText: {
-    fontSize: Typography.fontSize.sm,
+    fontSize: Typography.fontSize.xs,
   },
   largeText: {
-    fontSize: Typography.fontSize.md,
+    fontSize: Typography.fontSize.sm,
   },
 });
 

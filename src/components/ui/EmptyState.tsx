@@ -1,12 +1,12 @@
 /**
- * Empty State Component
- * Display when lists are empty
+ * Empty State Component - Premium Modern Design
+ * Display when lists are empty with refined visuals
  */
 
 import React from 'react';
 import { View, Text, StyleSheet, ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors, Typography, Spacing } from '../../theme';
+import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
 import Button from './Button';
 
 interface EmptyStateProps {
@@ -29,7 +29,9 @@ const EmptyState: React.FC<EmptyStateProps> = ({
   return (
     <View style={[styles.container, style]}>
       <View style={styles.iconContainer}>
-        <Ionicons name={icon} size={64} color={Colors.textMuted} />
+        <View style={styles.iconInner}>
+          <Ionicons name={icon} size={48} color={Colors.primary[500]} />
+        </View>
       </View>
       <Text style={styles.title}>{title}</Text>
       {message && <Text style={styles.message}>{message}</Text>}
@@ -38,6 +40,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           title={actionLabel}
           onPress={onAction}
           variant="primary"
+          size="medium"
           style={styles.button}
         />
       )}
@@ -50,33 +53,44 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: Spacing.xl,
+    padding: Spacing['2xl'],
   },
   iconContainer: {
     width: 120,
     height: 120,
-    borderRadius: 60,
-    backgroundColor: Colors.backgroundSecondary,
+    borderRadius: BorderRadius.full,
+    backgroundColor: Colors.primary[50],
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.xl,
+    ...Shadows.sm,
+  },
+  iconInner: {
+    width: 80,
+    height: 80,
+    borderRadius: BorderRadius.full,
+    backgroundColor: Colors.background.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   title: {
     fontSize: Typography.fontSize.xl,
-    fontWeight: '600',
-    color: Colors.textPrimary,
+    fontWeight: '700',
+    color: Colors.text.primary,
     textAlign: 'center',
-    marginBottom: Spacing.xs,
+    marginBottom: Spacing.sm,
+    letterSpacing: -0.3,
   },
   message: {
-    fontSize: Typography.fontSize.md,
-    color: Colors.textSecondary,
+    fontSize: Typography.fontSize.base,
+    color: Colors.text.secondary,
     textAlign: 'center',
-    lineHeight: 22,
-    marginBottom: Spacing.lg,
+    lineHeight: 24,
+    marginBottom: Spacing.xl,
+    paddingHorizontal: Spacing.xl,
   },
   button: {
-    minWidth: 160,
+    minWidth: 180,
   },
 });
 

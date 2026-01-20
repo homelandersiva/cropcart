@@ -116,7 +116,7 @@ const OrdersScreen: React.FC = () => {
 
       <View style={styles.orderFooter}>
         <Text style={styles.totalAmount}>{formatPrice(item.totalAmount)}</Text>
-        <Ionicons name="chevron-forward" size={20} color={Colors.textMuted} />
+        <Ionicons name="chevron-forward" size={20} color={Colors.text.tertiary} />
       </View>
     </Card>
   );
@@ -145,8 +145,8 @@ const OrdersScreen: React.FC = () => {
           <RefreshControl
             refreshing={consumerLoading}
             onRefresh={handleRefresh}
-            colors={[Colors.primary]}
-            tintColor={Colors.primary}
+            colors={[Colors.primary[500]]}
+            tintColor={Colors.primary[500]}
           />
         }
         showsVerticalScrollIndicator={false}
@@ -162,66 +162,71 @@ const OrdersScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: Colors.background.secondary,
   },
   listContent: {
     flexGrow: 1,
-    padding: Spacing.md,
+    padding: Spacing.lg,
   },
   orderCard: {
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.base,
   },
   orderHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: Spacing.sm,
+    marginBottom: Spacing.md,
   },
   orderNumber: {
-    fontSize: Typography.fontSize.md,
+    fontSize: Typography.fontSize.base,
     fontWeight: '700',
-    color: Colors.textPrimary,
-    marginBottom: 2,
+    color: Colors.text.primary,
+    marginBottom: 4,
+    letterSpacing: -0.2,
   },
   orderDate: {
     fontSize: Typography.fontSize.sm,
-    color: Colors.textMuted,
+    color: Colors.text.tertiary,
+    fontWeight: '500',
   },
   orderItems: {
     borderTopWidth: 1,
-    borderTopColor: Colors.border,
-    paddingTop: Spacing.sm,
-    marginBottom: Spacing.sm,
+    borderTopColor: Colors.border.light,
+    paddingTop: Spacing.md,
+    marginBottom: Spacing.md,
   },
   itemsCount: {
     fontSize: Typography.fontSize.sm,
     fontWeight: '600',
-    color: Colors.textSecondary,
-    marginBottom: Spacing.xs,
+    color: Colors.text.secondary,
+    marginBottom: Spacing.sm,
   },
   itemsList: {},
   itemName: {
     fontSize: Typography.fontSize.sm,
-    color: Colors.textSecondary,
-    marginBottom: 2,
+    color: Colors.text.secondary,
+    marginBottom: 4,
+    fontWeight: '500',
   },
   moreItems: {
     fontSize: Typography.fontSize.sm,
-    color: Colors.primary,
-    fontWeight: '500',
+    color: Colors.primary[600],
+    fontWeight: '600',
+    marginTop: Spacing.xs,
   },
   orderFooter: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderTopColor: Colors.border,
-    paddingTop: Spacing.sm,
+    borderTopColor: Colors.border.light,
+    paddingTop: Spacing.md,
   },
   totalAmount: {
     fontSize: Typography.fontSize.lg,
-    fontWeight: '700',
-    color: Colors.primary,
+    fontWeight: '800',
+    color: Colors.primary[600],
+    letterSpacing: -0.3,
   },
 });
 

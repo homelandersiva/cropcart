@@ -8,6 +8,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FarmerStackParamList, FarmerTabParamList } from './types';
 import { Colors, Typography } from '../theme';
 
@@ -27,6 +28,7 @@ const Stack = createNativeStackNavigator<FarmerStackParamList>();
 
 const FarmerTabs: React.FC = () => {
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
 
   return (
     <Tab.Navigator
@@ -57,8 +59,8 @@ const FarmerTabs: React.FC = () => {
         tabBarActiveTintColor: Colors.primary[500],
         tabBarInactiveTintColor: Colors.text.tertiary,
         tabBarStyle: {
-          height: 60,
-          paddingBottom: 8,
+          height: 60 + insets.bottom,
+          paddingBottom: insets.bottom > 0 ? insets.bottom : 8,
           paddingTop: 8,
         },
         tabBarLabelStyle: {

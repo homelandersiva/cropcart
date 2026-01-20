@@ -8,6 +8,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ConsumerStackParamList, ConsumerTabParamList } from './types';
 import { Colors, Typography } from '../theme';
 import { useAppSelector } from '../store';
@@ -28,6 +29,7 @@ const Stack = createNativeStackNavigator<ConsumerStackParamList>();
 const ConsumerTabs: React.FC = () => {
   const { t } = useTranslation();
   const { totalItems } = useAppSelector((state) => state.cart);
+  const insets = useSafeAreaInsets();
 
   return (
     <Tab.Navigator
@@ -58,8 +60,8 @@ const ConsumerTabs: React.FC = () => {
         tabBarActiveTintColor: Colors.primary[500],
         tabBarInactiveTintColor: Colors.text.tertiary,
         tabBarStyle: {
-          height: 60,
-          paddingBottom: 8,
+          height: 60 + insets.bottom,
+          paddingBottom: insets.bottom > 0 ? insets.bottom : 8,
           paddingTop: 8,
         },
         tabBarLabelStyle: {

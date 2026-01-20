@@ -1,124 +1,166 @@
 /**
- * Theme Configuration for CropCart
- * Modern green theme with accessibility support
+ * Theme Configuration for CropKart
+ * Premium Modern Design System with Dark Mode Support
  */
 
-// Color Palette - Green themed for fresh farm feel
-export const Colors = {
-  // Primary Green Palette
+// ============================================================================
+// COLOR PALETTE - Premium Fresh Farm Theme
+// ============================================================================
+const Colors = {
+  // Primary Green Palette - Refined for premium feel
   primary: {
     50: '#E8F5E9',
     100: '#C8E6C9',
     200: '#A5D6A7',
     300: '#81C784',
     400: '#66BB6A',
-    500: '#4CAF50', // Main primary color
-    600: '#43A047',
-    700: '#388E3C',
-    800: '#2E7D32',
-    900: '#1B5E20',
+    500: '#22C55E', // Modern vibrant green
+    600: '#16A34A',
+    700: '#15803D',
+    800: '#166534',
+    900: '#14532D',
   },
 
-  // Secondary colors
+  // Secondary colors - Warm amber accent
   secondary: {
-    50: '#FFF8E1',
-    100: '#FFECB3',
-    200: '#FFE082',
-    300: '#FFD54F',
-    400: '#FFCA28',
-    500: '#FFC107', // Amber accent
-    600: '#FFB300',
-    700: '#FFA000',
-    800: '#FF8F00',
-    900: '#FF6F00',
+    50: '#FFFBEB',
+    100: '#FEF3C7',
+    200: '#FDE68A',
+    300: '#FCD34D',
+    400: '#FBBF24',
+    500: '#F59E0B', // Premium amber
+    600: '#D97706',
+    700: '#B45309',
+    800: '#92400E',
+    900: '#78350F',
   },
 
-  // Neutral colors
+  // Neutral colors - Refined gray palette
   neutral: {
     50: '#FAFAFA',
-    100: '#F5F5F5',
-    200: '#EEEEEE',
-    300: '#E0E0E0',
-    400: '#BDBDBD',
-    500: '#9E9E9E',
-    600: '#757575',
-    700: '#616161',
-    800: '#424242',
-    900: '#212121',
+    100: '#F4F4F5',
+    200: '#E4E4E7',
+    300: '#D4D4D8',
+    400: '#A1A1AA',
+    500: '#71717A',
+    600: '#52525B',
+    700: '#3F3F46',
+    800: '#27272A',
+    900: '#18181B',
   },
 
-  // Semantic colors
-  success: '#4CAF50',
-  warning: '#FF9800',
-  error: '#F44336',
-  info: '#2196F3',
+  // Semantic colors - Modern vibrant palette
+  success: '#10B981',
+  successLight: '#D1FAE5',
+  warning: '#F59E0B',
+  warningLight: '#FEF3C7',
+  error: '#EF4444',
+  errorLight: '#FEE2E2',
+  info: '#3B82F6',
+  infoLight: '#DBEAFE',
 
-  // Background colors
+  // Background colors - Clean and modern
   background: {
     primary: '#FFFFFF',
-    secondary: '#F5F7F5',
-    tertiary: '#E8F5E9',
+    secondary: '#F8FAFC',
+    tertiary: '#F0FDF4',
+    elevated: '#FFFFFF',
   },
 
   // Text colors - High contrast for accessibility
   text: {
-    primary: '#1B1B1B',
-    secondary: '#4A4A4A',
-    tertiary: '#757575',
+    primary: '#0F172A',
+    secondary: '#475569',
+    tertiary: '#94A3B8',
     inverse: '#FFFFFF',
-    link: '#2E7D32',
+    link: '#16A34A',
+    muted: '#CBD5E1',
   },
 
-  // Border colors
+  // Border colors - Subtle and refined
   border: {
-    light: '#E0E0E0',
-    medium: '#BDBDBD',
-    dark: '#9E9E9E',
+    light: '#E2E8F0',
+    medium: '#CBD5E1',
+    dark: '#94A3B8',
+    focus: '#22C55E',
   },
 
-  // Status colors
+  // Status colors for orders
   status: {
-    pending: '#FF9800',
-    confirmed: '#2196F3',
-    processing: '#9C27B0',
-    shipped: '#00BCD4',
-    delivered: '#4CAF50',
-    cancelled: '#F44336',
+    pending: '#F59E0B',
+    confirmed: '#3B82F6',
+    processing: '#8B5CF6',
+    shipped: '#06B6D4',
+    delivered: '#10B981',
+    cancelled: '#EF4444',
   },
+
+  // Additional colors
+  white: '#FFFFFF',
+  black: '#000000',
+  overlay: 'rgba(15, 23, 42, 0.5)',
+  disabled: '#E2E8F0',
+  textMuted: '#94A3B8',
+  primaryLight: '#DCFCE7',
+  backgroundSecondary: '#F8FAFC',
+  textSecondary: '#64748B',
+
+  // Gradient stops
+  gradientStart: '#22C55E',
+  gradientEnd: '#16A34A',
 };
 
-// Typography - Accessible font sizes
-export const Typography = {
+// ============================================================================
+// TYPOGRAPHY - Premium Modern Font System
+// ============================================================================
+const Typography = {
   fontFamily: {
     regular: 'System',
     medium: 'System',
+    semibold: 'System',
     bold: 'System',
   },
   fontSize: {
-    xs: 12,
-    sm: 14,
-    base: 16,
+    xs: 11,
+    sm: 13,
+    base: 15,
+    md: 16,
     lg: 18,
     xl: 20,
     '2xl': 24,
     '3xl': 30,
     '4xl': 36,
+    '5xl': 48,
   },
   lineHeight: {
-    tight: 1.2,
+    none: 1,
+    tight: 1.25,
+    snug: 1.375,
     normal: 1.5,
-    relaxed: 1.75,
+    relaxed: 1.625,
+    loose: 2,
   },
   fontWeight: {
-    regular: '400',
-    medium: '500',
-    semibold: '600',
-    bold: '700',
+    regular: '400' as const,
+    medium: '500' as const,
+    semibold: '600' as const,
+    bold: '700' as const,
+    extrabold: '800' as const,
+  },
+  letterSpacing: {
+    tighter: -0.5,
+    tight: -0.25,
+    normal: 0,
+    wide: 0.25,
+    wider: 0.5,
   },
 };
 
-// Spacing scale
-export const Spacing = {
+// ============================================================================
+// SPACING - Refined 8px Grid System
+// ============================================================================
+const Spacing = {
+  '2xs': 2,
   xs: 4,
   sm: 8,
   md: 12,
@@ -128,21 +170,31 @@ export const Spacing = {
   '2xl': 32,
   '3xl': 40,
   '4xl': 48,
+  '5xl': 64,
+  '6xl': 80,
 };
 
-// Border radius - Rounded UI
-export const BorderRadius = {
+// ============================================================================
+// BORDER RADIUS - Modern Rounded Design
+// ============================================================================
+const BorderRadius = {
   none: 0,
-  sm: 4,
+  xs: 4,
+  sm: 6,
   md: 8,
   lg: 12,
   xl: 16,
-  '2xl': 24,
+  '2xl': 20,
+  '3xl': 24,
   full: 9999,
+  round: 9999,
+  large: 16,
 };
 
-// Shadows - Smooth shadows
-export const Shadows = {
+// ============================================================================
+// SHADOWS - Soft Premium Shadows
+// ============================================================================
+const Shadows = {
   none: {
     shadowColor: 'transparent',
     shadowOffset: { width: 0, height: 0 },
@@ -150,109 +202,230 @@ export const Shadows = {
     shadowRadius: 0,
     elevation: 0,
   },
-  sm: {
-    shadowColor: '#000',
+  xs: {
+    shadowColor: '#0F172A',
     shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
+    shadowOpacity: 0.03,
     shadowRadius: 2,
     elevation: 1,
   },
+  sm: {
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    elevation: 2,
+  },
   md: {
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.12,
-    shadowRadius: 4,
-    elevation: 3,
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    elevation: 4,
   },
   lg: {
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 5,
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.1,
+    shadowRadius: 15,
+    elevation: 8,
   },
   xl: {
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.18,
-    shadowRadius: 12,
-    elevation: 8,
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.15,
+    shadowRadius: 25,
+    elevation: 12,
+  },
+  '2xl': {
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: 20 },
+    shadowOpacity: 0.2,
+    shadowRadius: 40,
+    elevation: 16,
+  },
+  // Colored shadows for buttons
+  primary: {
+    shadowColor: '#22C55E',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  small: {
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    elevation: 2,
+  },
+  medium: {
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    elevation: 4,
   },
 };
 
-// Common component styles
-export const ComponentStyles = {
-  // Card styles
+// ============================================================================
+// COMPONENT STYLES - Modern UI Components
+// ============================================================================
+const ComponentStyles = {
+  // Premium Card styles
   card: {
     backgroundColor: Colors.background.primary,
-    borderRadius: BorderRadius.lg,
-    padding: Spacing.base,
-    ...Shadows.md,
+    borderRadius: BorderRadius['2xl'],
+    padding: Spacing.lg,
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    elevation: 4,
+  },
+  cardElevated: {
+    backgroundColor: Colors.background.elevated,
+    borderRadius: BorderRadius['2xl'],
+    padding: Spacing.lg,
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.1,
+    shadowRadius: 15,
+    elevation: 8,
+  },
+  cardOutlined: {
+    backgroundColor: Colors.background.primary,
+    borderRadius: BorderRadius['2xl'],
+    padding: Spacing.lg,
+    borderWidth: 1,
+    borderColor: Colors.border.light,
   },
   
-  // Button styles
+  // Modern Button styles
   button: {
     primary: {
-      backgroundColor: Colors.primary[600],
-      borderRadius: BorderRadius.lg,
-      paddingVertical: Spacing.md,
-      paddingHorizontal: Spacing.lg,
-      minHeight: 48, // Accessibility - minimum touch target
+      backgroundColor: Colors.primary[500],
+      borderRadius: BorderRadius.xl,
+      paddingVertical: Spacing.md + 2,
+      paddingHorizontal: Spacing.xl,
+      minHeight: 52,
     },
     secondary: {
+      backgroundColor: Colors.primary[50],
+      borderRadius: BorderRadius.xl,
+      paddingVertical: Spacing.md + 2,
+      paddingHorizontal: Spacing.xl,
+      minHeight: 52,
+    },
+    outline: {
       backgroundColor: 'transparent',
-      borderWidth: 2,
-      borderColor: Colors.primary[600],
-      borderRadius: BorderRadius.lg,
-      paddingVertical: Spacing.md,
-      paddingHorizontal: Spacing.lg,
-      minHeight: 48,
+      borderWidth: 1.5,
+      borderColor: Colors.primary[500],
+      borderRadius: BorderRadius.xl,
+      paddingVertical: Spacing.md + 2,
+      paddingHorizontal: Spacing.xl,
+      minHeight: 52,
+    },
+    ghost: {
+      backgroundColor: 'transparent',
+      borderRadius: BorderRadius.xl,
+      paddingVertical: Spacing.md + 2,
+      paddingHorizontal: Spacing.xl,
+      minHeight: 52,
     },
     disabled: {
-      backgroundColor: Colors.neutral[300],
-      borderRadius: BorderRadius.lg,
-      paddingVertical: Spacing.md,
-      paddingHorizontal: Spacing.lg,
-      minHeight: 48,
+      backgroundColor: Colors.neutral[100],
+      borderRadius: BorderRadius.xl,
+      paddingVertical: Spacing.md + 2,
+      paddingHorizontal: Spacing.xl,
+      minHeight: 52,
     },
   },
 
-  // Input styles
+  // Modern Input styles
   input: {
-    backgroundColor: Colors.background.primary,
-    borderWidth: 1,
+    backgroundColor: Colors.background.secondary,
+    borderWidth: 1.5,
     borderColor: Colors.border.light,
-    borderRadius: BorderRadius.md,
+    borderRadius: BorderRadius.xl,
     paddingVertical: Spacing.md,
     paddingHorizontal: Spacing.base,
     fontSize: Typography.fontSize.base,
-    minHeight: 48,
+    minHeight: 52,
+  },
+  inputFocused: {
+    borderColor: Colors.primary[500],
+    backgroundColor: Colors.background.primary,
+  },
+  inputError: {
+    borderColor: Colors.error,
+    backgroundColor: Colors.errorLight,
   },
 
-  // Badge styles
+  // Modern Badge styles
   badge: {
-    paddingVertical: Spacing.xs,
-    paddingHorizontal: Spacing.sm,
+    paddingVertical: Spacing.xs + 1,
+    paddingHorizontal: Spacing.sm + 2,
     borderRadius: BorderRadius.full,
     fontSize: Typography.fontSize.xs,
   },
+
+  // Section header
+  sectionHeader: {
+    fontSize: Typography.fontSize.lg,
+    fontWeight: Typography.fontWeight.bold,
+    color: Colors.text.primary,
+    marginBottom: Spacing.md,
+    letterSpacing: Typography.letterSpacing.tight,
+  },
 };
 
-// Gradient configurations
-export const Gradients = {
-  primary: ['#66BB6A', '#43A047', '#2E7D32'],
-  header: ['#4CAF50', '#388E3C'],
-  card: ['#FFFFFF', '#F5F7F5'],
+// ============================================================================
+// GRADIENTS - Premium Gradient Configurations
+// ============================================================================
+const Gradients = {
+  primary: ['#22C55E', '#16A34A', '#15803D'],
+  primarySoft: ['#DCFCE7', '#BBF7D0', '#86EFAC'],
+  header: ['#22C55E', '#16A34A'],
+  headerDark: ['#15803D', '#166534'],
+  card: ['#FFFFFF', '#F8FAFC'],
+  cardAccent: ['#F0FDF4', '#DCFCE7'],
+  sunset: ['#F59E0B', '#D97706'],
+  ocean: ['#3B82F6', '#1D4ED8'],
 };
 
-// Animation durations
-export const Animation = {
+// ============================================================================
+// ANIMATION - Smooth Animation Durations
+// ============================================================================
+const Animation = {
+  instant: 100,
   fast: 150,
-  normal: 300,
-  slow: 500,
+  normal: 250,
+  slow: 400,
+  slower: 600,
+  // Easing curves
+  easeInOut: 'ease-in-out',
+  easeOut: 'ease-out',
+  easeIn: 'ease-in',
+  spring: 'spring',
 };
 
-// Theme object for easy import
+// ============================================================================
+// LAYOUT CONSTANTS
+// ============================================================================
+const Layout = {
+  screenPadding: Spacing.lg,
+  cardGap: Spacing.md,
+  inputGap: Spacing.base,
+  sectionGap: Spacing.xl,
+  headerHeight: 56,
+  tabBarHeight: 64,
+  bottomSheetRadius: BorderRadius['3xl'],
+};
+
+// ============================================================================
+// THEME OBJECT - Easy Import
+// ============================================================================
 const theme = {
   colors: Colors,
   typography: Typography,
@@ -262,6 +435,9 @@ const theme = {
   componentStyles: ComponentStyles,
   gradients: Gradients,
   animation: Animation,
+  layout: Layout,
 };
 
+// Export all constants
+export { Colors, Typography, Spacing, BorderRadius, Shadows, ComponentStyles, Gradients, Animation, Layout };
 export default theme;

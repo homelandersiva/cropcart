@@ -1,6 +1,6 @@
 /**
- * Loading Component
- * Full screen and inline loading indicators
+ * Loading Component - Premium Modern Design
+ * Full screen and inline loading indicators with refined animations
  */
 
 import React from 'react';
@@ -12,7 +12,7 @@ import {
   Modal,
   ViewStyle,
 } from 'react-native';
-import { Colors, Typography, Spacing, BorderRadius } from '../../theme';
+import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
 
 interface LoadingProps {
   visible?: boolean;
@@ -30,7 +30,7 @@ const Loading: React.FC<LoadingProps> = ({
   fullScreen = false,
   overlay = false,
   size = 'large',
-  color = Colors.primary,
+  color = Colors.primary[500],
   style,
 }) => {
   if (!visible) return null;
@@ -41,7 +41,9 @@ const Loading: React.FC<LoadingProps> = ({
       <Modal transparent visible={visible} animationType="fade">
         <View style={styles.overlayContainer}>
           <View style={styles.overlayContent}>
-            <ActivityIndicator size={size} color={color} />
+            <View style={styles.loaderCircle}>
+              <ActivityIndicator size={size} color={color} />
+            </View>
             {message && <Text style={styles.message}>{message}</Text>}
           </View>
         </View>
@@ -53,7 +55,9 @@ const Loading: React.FC<LoadingProps> = ({
   if (fullScreen) {
     return (
       <View style={[styles.fullScreenContainer, style]}>
-        <ActivityIndicator size={size} color={color} />
+        <View style={styles.loaderCircle}>
+          <ActivityIndicator size={size} color={color} />
+        </View>
         {message && <Text style={styles.message}>{message}</Text>}
       </View>
     );
@@ -73,37 +77,50 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Colors.background,
+    backgroundColor: Colors.background.primary,
   },
   overlayContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: Colors.overlay,
   },
   overlayContent: {
-    backgroundColor: Colors.white,
-    padding: Spacing.xl,
-    borderRadius: BorderRadius.large,
+    backgroundColor: Colors.background.elevated,
+    padding: Spacing['2xl'],
+    borderRadius: BorderRadius['2xl'],
     alignItems: 'center',
-    minWidth: 120,
+    minWidth: 140,
+    ...Shadows.xl,
+  },
+  loaderCircle: {
+    width: 64,
+    height: 64,
+    borderRadius: BorderRadius.full,
+    backgroundColor: Colors.primary[50],
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: Spacing.base,
   },
   inlineContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: Spacing.md,
+    padding: Spacing.base,
   },
   message: {
     marginTop: Spacing.md,
-    fontSize: Typography.fontSize.md,
-    color: Colors.textSecondary,
+    fontSize: Typography.fontSize.base,
+    fontWeight: '500',
+    color: Colors.text.secondary,
     textAlign: 'center',
+    letterSpacing: 0.2,
   },
   inlineMessage: {
-    marginLeft: Spacing.sm,
-    fontSize: Typography.fontSize.md,
-    color: Colors.textSecondary,
+    marginLeft: Spacing.md,
+    fontSize: Typography.fontSize.base,
+    fontWeight: '500',
+    color: Colors.text.secondary,
   },
 });
 

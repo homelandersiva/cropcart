@@ -139,7 +139,7 @@ const RegisterScreen: React.FC = () => {
             accessibilityLabel="Go back"
             accessibilityRole="button"
           >
-            <Ionicons name="arrow-back" size={24} color={Colors.textPrimary} />
+            <Ionicons name="arrow-back" size={24} color={Colors.text.primary} />
           </TouchableOpacity>
           <LanguageSwitcher compact />
         </View>
@@ -171,7 +171,7 @@ const RegisterScreen: React.FC = () => {
               </Text>
               {selectedRole === 'farmer' && (
                 <View style={styles.roleCheck}>
-                  <Ionicons name="checkmark-circle" size={20} color={Colors.primary} />
+                  <Ionicons name="checkmark-circle" size={20} color={Colors.primary[500]} />
                 </View>
               )}
             </TouchableOpacity>
@@ -193,7 +193,7 @@ const RegisterScreen: React.FC = () => {
               </Text>
               {selectedRole === 'consumer' && (
                 <View style={styles.roleCheck}>
-                  <Ionicons name="checkmark-circle" size={20} color={Colors.primary} />
+                  <Ionicons name="checkmark-circle" size={20} color={Colors.primary[500]} />
                 </View>
               )}
             </TouchableOpacity>
@@ -320,7 +320,7 @@ const RegisterScreen: React.FC = () => {
               <Ionicons
                 name={location ? 'checkmark-circle' : 'location-outline'}
                 size={20}
-                color={location ? Colors.success : Colors.textMuted}
+                color={location ? Colors.success : Colors.text.tertiary}
               />
               <Text style={styles.locationLabel}>{t('location.gpsLocation')}</Text>
             </View>
@@ -422,50 +422,53 @@ const RegisterScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: Colors.background.secondary,
   },
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.xl,
-    paddingBottom: Spacing.xxl,
+    paddingBottom: Spacing['3xl'],
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.xl,
   },
   backButton: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: Colors.white,
+    width: 44,
+    height: 44,
+    borderRadius: BorderRadius.lg,
+    backgroundColor: Colors.background.elevated,
     justifyContent: 'center',
     alignItems: 'center',
-    ...Shadows.small,
+    ...Shadows.sm,
   },
   titleSection: {
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.xl,
   },
   title: {
-    fontSize: Typography.fontSize.xxl,
+    fontSize: Typography.fontSize['2xl'],
     fontWeight: '700',
-    color: Colors.textPrimary,
+    color: Colors.text.primary,
     marginBottom: Spacing.xs,
+    letterSpacing: -0.3,
   },
   subtitle: {
-    fontSize: Typography.fontSize.md,
-    color: Colors.textSecondary,
+    fontSize: Typography.fontSize.base,
+    color: Colors.text.secondary,
+    fontWeight: '400',
   },
   roleSection: {
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.xl,
   },
   roleLabel: {
-    fontSize: Typography.fontSize.md,
+    fontSize: Typography.fontSize.base,
     fontWeight: '600',
-    color: Colors.textPrimary,
-    marginBottom: Spacing.sm,
+    color: Colors.text.primary,
+    marginBottom: Spacing.md,
+    letterSpacing: 0.2,
   },
   roleContainer: {
     flexDirection: 'row',
@@ -473,40 +476,41 @@ const styles = StyleSheet.create({
   },
   roleCard: {
     flex: 1,
-    backgroundColor: Colors.white,
-    borderRadius: BorderRadius.large,
-    padding: Spacing.md,
+    backgroundColor: Colors.background.elevated,
+    borderRadius: BorderRadius['2xl'],
+    padding: Spacing.base,
     alignItems: 'center',
     borderWidth: 2,
     borderColor: 'transparent',
-    ...Shadows.small,
+    ...Shadows.md,
   },
   roleCardActive: {
-    borderColor: Colors.primary,
-    backgroundColor: Colors.primaryLight,
+    borderColor: Colors.primary[500],
+    backgroundColor: Colors.primary[50],
   },
   roleIcon: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: Colors.backgroundSecondary,
+    width: 60,
+    height: 60,
+    borderRadius: BorderRadius.full,
+    backgroundColor: Colors.neutral[100],
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: Spacing.sm,
+    marginBottom: Spacing.md,
   },
   roleIconActive: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.background.elevated,
+    ...Shadows.sm,
   },
   roleIconText: {
     fontSize: 28,
   },
   roleText: {
-    fontSize: Typography.fontSize.md,
+    fontSize: Typography.fontSize.base,
     fontWeight: '600',
-    color: Colors.textSecondary,
+    color: Colors.text.secondary,
   },
   roleTextActive: {
-    color: Colors.primary,
+    color: Colors.primary[600],
   },
   roleCheck: {
     position: 'absolute',
@@ -514,27 +518,32 @@ const styles = StyleSheet.create({
     right: Spacing.sm,
   },
   errorContainer: {
-    backgroundColor: '#FFEBEE',
-    borderRadius: BorderRadius.medium,
-    padding: Spacing.md,
-    marginBottom: Spacing.md,
+    backgroundColor: Colors.errorLight,
+    borderRadius: BorderRadius.xl,
+    padding: Spacing.base,
+    marginBottom: Spacing.base,
+    borderWidth: 1,
+    borderColor: Colors.error,
   },
   errorText: {
     color: Colors.error,
     fontSize: Typography.fontSize.sm,
     textAlign: 'center',
+    fontWeight: '500',
   },
   formSection: {
-    backgroundColor: Colors.white,
-    borderRadius: BorderRadius.xl,
-    padding: Spacing.lg,
-    ...Shadows.medium,
+    backgroundColor: Colors.background.elevated,
+    borderRadius: BorderRadius['2xl'],
+    padding: Spacing.xl,
+    ...Shadows.lg,
   },
   locationSection: {
-    marginBottom: Spacing.md,
-    padding: Spacing.md,
-    backgroundColor: Colors.backgroundSecondary,
-    borderRadius: BorderRadius.medium,
+    marginBottom: Spacing.base,
+    padding: Spacing.base,
+    backgroundColor: Colors.background.secondary,
+    borderRadius: BorderRadius.xl,
+    borderWidth: 1,
+    borderColor: Colors.border.light,
   },
   locationHeader: {
     flexDirection: 'row',
@@ -543,39 +552,42 @@ const styles = StyleSheet.create({
   },
   locationLabel: {
     fontSize: Typography.fontSize.sm,
-    fontWeight: '500',
-    color: Colors.textSecondary,
-    marginLeft: Spacing.xs,
+    fontWeight: '600',
+    color: Colors.text.secondary,
+    marginLeft: Spacing.sm,
   },
   locationSuccess: {
     fontSize: Typography.fontSize.sm,
     color: Colors.success,
+    fontWeight: '600',
   },
   locationErrorText: {
     fontSize: Typography.fontSize.sm,
     color: Colors.error,
     marginBottom: Spacing.xs,
+    fontWeight: '500',
   },
   locationButton: {
-    marginTop: Spacing.xs,
+    marginTop: Spacing.sm,
   },
   registerButton: {
-    marginTop: Spacing.md,
-    marginBottom: Spacing.lg,
+    marginTop: Spacing.lg,
+    marginBottom: Spacing.xl,
   },
   loginContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    paddingVertical: Spacing.sm,
   },
   loginText: {
-    color: Colors.textSecondary,
-    fontSize: Typography.fontSize.md,
+    color: Colors.text.secondary,
+    fontSize: Typography.fontSize.base,
   },
   loginLink: {
-    color: Colors.primary,
-    fontSize: Typography.fontSize.md,
-    fontWeight: '600',
+    color: Colors.primary[600],
+    fontSize: Typography.fontSize.base,
+    fontWeight: '700',
     marginLeft: Spacing.xs,
   },
 });

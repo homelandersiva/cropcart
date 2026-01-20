@@ -20,7 +20,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Header, Loading, EmptyState, Card, Badge } from '../../components/ui';
-import { Colors, Typography, Spacing, BorderRadius } from '../../theme';
+import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
 import { AdminStackParamList } from '../../navigation/types';
 import adminApi, { User, PaginationData } from '../../api/adminApi';
 
@@ -348,19 +348,19 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background.secondary,
   },
   searchContainer: {
-    paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.sm,
-    backgroundColor: Colors.background.primary,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border.light,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.md,
+    backgroundColor: Colors.background.elevated,
+    borderBottomWidth: 0,
+    ...Shadows.sm,
   },
   searchInputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.neutral[100],
-    borderRadius: BorderRadius.md,
+    borderRadius: BorderRadius.xl,
     paddingHorizontal: Spacing.md,
-    height: 44,
+    height: 52,
   },
   searchInput: {
     flex: 1,
@@ -369,36 +369,38 @@ const styles = StyleSheet.create({
     color: Colors.text.primary,
   },
   statsBar: {
-    paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.sm,
-    backgroundColor: Colors.neutral[100],
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.md,
+    backgroundColor: Colors.primary[50],
   },
   statsText: {
     fontSize: Typography.fontSize.sm,
-    color: Colors.text.secondary,
-    fontWeight: '500',
+    color: Colors.primary[700],
+    fontWeight: '600',
   },
   listContent: {
-    padding: Spacing.md,
+    padding: Spacing.lg,
     paddingBottom: Spacing['2xl'],
   },
   userCard: {
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.lg,
     overflow: 'hidden',
+    borderRadius: BorderRadius['2xl'],
+    ...Shadows.md,
   },
   cardContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: Spacing.md,
+    padding: Spacing.lg,
   },
   avatarContainer: {
     position: 'relative',
     marginRight: Spacing.md,
   },
   avatar: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 64,
+    height: 64,
+    borderRadius: 20,
     backgroundColor: Colors.primary[500],
     justifyContent: 'center',
     alignItems: 'center',
@@ -421,14 +423,15 @@ const styles = StyleSheet.create({
   },
   userName: {
     fontSize: Typography.fontSize.lg,
-    fontWeight: '600',
+    fontWeight: '700',
     color: Colors.text.primary,
-    marginBottom: 2,
+    marginBottom: 4,
+    letterSpacing: -0.3,
   },
   userEmail: {
     fontSize: Typography.fontSize.sm,
     color: Colors.text.secondary,
-    marginBottom: Spacing.xs,
+    marginBottom: Spacing.sm,
   },
   infoRow: {
     flexDirection: 'row',
@@ -455,25 +458,25 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: Spacing.sm,
-    gap: Spacing.xs,
+    paddingVertical: Spacing.md,
+    gap: Spacing.sm,
   },
   rejectButton: {
-    backgroundColor: Colors.neutral[100],
+    backgroundColor: Colors.neutral[50],
     borderRightWidth: 1,
     borderRightColor: Colors.border.light,
   },
   approveButton: {
-    backgroundColor: Colors.success,
+    backgroundColor: Colors.success[500],
   },
   rejectButtonText: {
-    fontSize: Typography.fontSize.sm,
-    fontWeight: '600',
+    fontSize: Typography.fontSize.base,
+    fontWeight: '700',
     color: Colors.error,
   },
   approveButtonText: {
-    fontSize: Typography.fontSize.sm,
-    fontWeight: '600',
+    fontSize: Typography.fontSize.base,
+    fontWeight: '700',
     color: Colors.text.inverse,
   },
   footer: {

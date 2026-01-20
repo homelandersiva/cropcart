@@ -7,7 +7,7 @@ import axios, { AxiosError, AxiosInstance } from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // API Base URL - Change this to your backend URL
-const API_BASE_URL = 'http://192.168.100.2:5000/api'  // Android Emulator
+const API_BASE_URL = 'http://10.184.150.154:5000/api'  // Android Emulator
   // ? 'http://localhost:5000/api'  // iOS Simulator
  // : 'https://your-production-url.com/api';
 

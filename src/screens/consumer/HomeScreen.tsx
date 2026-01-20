@@ -3,7 +3,7 @@
  * Browse nearby products with geolocation
  */
 
-import React, { useEffect, useCallback } from 'react';
+import React, { useEffect, useCallback, useState } from 'react';
 import {
   View,
   Text,
@@ -21,6 +21,7 @@ import * as Location from 'expo-location';
 import { useAppDispatch, useAppSelector } from '../../store';
 import { fetchNearbyProducts, resetNearbyProducts } from '../../store/slices/productsSlice';
 import { addToCart } from '../../store/slices/cartSlice';
+import { updateUserLocation } from '../../store/slices/authSlice';
 import { setUserLocation, setLocationLoading, setLocationError, setSearchQuery, setSearchRadius } from '../../store/slices/uiSlice';
 import { Header, Loading, EmptyState, ProductCard, LanguageSwitcher } from '../../components/ui';
 import { Colors, Typography, Spacing, BorderRadius, Shadows } from '../../theme';
@@ -35,14 +36,55 @@ const HomeScreen: React.FC = () => {
   const { t } = useTranslation();
   const navigation = useNavigation<HomeNavigationProp>();
   const dispatch = useAppDispatch();
+  const [isRefreshing, setIsRefreshing] = useState(false);
   
   const { nearbyProducts, nearbyLoading, nearbyError, nearbyPagination } = useAppSelector((state) => state.products);
   const { userLocation, isLocationLoading, searchQuery, searchRadius } = useAppSelector((state) => state.ui);
+  const { user } = useAppSelector((state) => state.auth);
 
-  // Fetch user location on mount
-  useEffect(() => {
-    requestLocation();
-  }, []);
+  const requestLocation = useCallback(async (updateBackend = false) => {
+    dispatch(setLocationLoading(true));
+    
+    try {
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== 'granted') {
+        dispatch(setLocationError(t('location.permissionDenied')));
+        dispatch(setLocationLoading(false));
+        return null;
+      }
+
+      const location = await Location.getCurrentPositionAsync({
+        accuracy: Location.Accuracy.Balanced,
+      });
+
+      const { latitude, longitude } = location.coords;
+      
+      dispatch(setUserLocation({
+        latitude,
+        longitude,
+      }));
+      dispatch(setLocationLoading(false));
+
+      // Update location to backend if requested
+      if (updateBackend) {
+        try {
+          await dispatch(updateUserLocation([longitude, latitude])).unwrap();
+          console.log('Consumer location updated to backend');
+        } catch (error) {
+          console.error('Failed to update location to backend:', error);
+        }
+      }
+
+      return { latitude, longitude };
+    } catch (error) {
+      dispatch(setLocationError(t('location.fetchError')));
+      dispatch(setLocationLoading(false));
+      return null;
+    }
+  }, [dispatch, t]);
+
+  // Note: Location is updated by RootNavigator on app open
+  // We only update here when user explicitly pulls to refresh
 
   // Fetch products when location is available
   useEffect(() => {
@@ -50,29 +92,6 @@ const HomeScreen: React.FC = () => {
       loadProducts(true);
     }
   }, [userLocation, searchRadius]);
-
-  const requestLocation = async () => {
-    dispatch(setLocationLoading(true));
-    
-    try {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') {
-        dispatch(setLocationError(t('location.permissionDenied')));
-        return;
-      }
-
-      const location = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
-      });
-
-      dispatch(setUserLocation({
-        latitude: location.coords.latitude,
-        longitude: location.coords.longitude,
-      }));
-    } catch (error) {
-      dispatch(setLocationError(t('location.fetchError')));
-    }
-  };
 
   const loadProducts = useCallback((refresh = false) => {
     if (!userLocation) return;
@@ -84,18 +103,37 @@ const HomeScreen: React.FC = () => {
     const page = refresh ? 1 : (nearbyPagination?.page || 0) + 1;
 
     dispatch(fetchNearbyProducts({
-      latitude: userLocation.latitude,
-      longitude: userLocation.longitude,
-      maxDistance: searchRadius,
+      lat: userLocation.latitude,
+      lng: userLocation.longitude,
+      radius: searchRadius,
       page,
       limit: 10,
       search: searchQuery || undefined,
     }));
   }, [dispatch, userLocation, searchRadius, searchQuery, nearbyPagination]);
 
-  const handleRefresh = () => {
-    loadProducts(true);
-  };
+  const handleRefresh = useCallback(async () => {
+    setIsRefreshing(true);
+    
+    // First update location (and send to backend)
+    const newLocation = await requestLocation(true);
+    
+    // Then load products with new or existing location
+    if (newLocation || userLocation) {
+      const location = newLocation || userLocation;
+      dispatch(resetNearbyProducts());
+      dispatch(fetchNearbyProducts({
+        lat: location!.latitude,
+        lng: location!.longitude,
+        radius: searchRadius,
+        page: 1,
+        limit: 10,
+        search: searchQuery || undefined,
+      }));
+    }
+    
+    setIsRefreshing(false);
+  }, [dispatch, requestLocation, userLocation, searchRadius, searchQuery]);
 
   const handleLoadMore = () => {
     if (nearbyPagination && nearbyPagination.page < nearbyPagination.pages && !nearbyLoading) {
@@ -124,11 +162,11 @@ const HomeScreen: React.FC = () => {
       {/* Search Bar */}
       <View style={styles.searchContainer}>
         <View style={styles.searchInputContainer}>
-          <Ionicons name="search-outline" size={20} color={Colors.textMuted} />
+          <Ionicons name="search-outline" size={20} color={Colors.text.tertiary} />
           <TextInput
             style={styles.searchInput}
             placeholder={t('products.searchPlaceholder')}
-            placeholderTextColor={Colors.textMuted}
+            placeholderTextColor={Colors.text.tertiary}
             value={searchQuery}
             onChangeText={(text) => dispatch(setSearchQuery(text))}
             onSubmitEditing={handleSearch}
@@ -139,7 +177,7 @@ const HomeScreen: React.FC = () => {
               dispatch(setSearchQuery(''));
               loadProducts(true);
             }}>
-              <Ionicons name="close-circle" size={20} color={Colors.textMuted} />
+              <Ionicons name="close-circle" size={20} color={Colors.text.tertiary} />
             </TouchableOpacity>
           )}
         </View>
@@ -226,7 +264,7 @@ const HomeScreen: React.FC = () => {
       <View style={styles.headerContainer}>
         <View style={styles.headerContent}>
           <View>
-            <Text style={styles.greeting}>{t('home.greeting')}</Text>
+            <Text style={styles.greeting}>{t('home.greeting')}, {user?.name || 'User'}!</Text>
             <Text style={styles.subtitle}>{t('home.subtitle')}</Text>
           </View>
           <LanguageSwitcher compact />
@@ -252,10 +290,10 @@ const HomeScreen: React.FC = () => {
           columnWrapperStyle={styles.row}
           refreshControl={
             <RefreshControl
-              refreshing={nearbyLoading && nearbyProducts.length === 0}
+              refreshing={isRefreshing}
               onRefresh={handleRefresh}
-              colors={[Colors.primary]}
-              tintColor={Colors.primary}
+              colors={[Colors.primary[500]]}
+              tintColor={Colors.primary[500]}
             />
           }
           onEndReached={handleLoadMore}
@@ -270,15 +308,16 @@ const HomeScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: Colors.background.secondary,
   },
   headerContainer: {
-    backgroundColor: Colors.primary,
-    paddingTop: 50,
-    paddingBottom: Spacing.lg,
+    backgroundColor: Colors.primary[500],
+    paddingTop: 56,
+    paddingBottom: Spacing.xl,
     paddingHorizontal: Spacing.lg,
-    borderBottomLeftRadius: BorderRadius.xl,
-    borderBottomRightRadius: BorderRadius.xl,
+    borderBottomLeftRadius: BorderRadius['3xl'],
+    borderBottomRightRadius: BorderRadius['3xl'],
+    ...Shadows.lg,
   },
   headerContent: {
     flexDirection: 'row',
@@ -286,84 +325,92 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   greeting: {
-    fontSize: Typography.fontSize.xxl,
+    fontSize: Typography.fontSize['2xl'],
     fontWeight: '700',
     color: Colors.white,
     marginBottom: 4,
+    letterSpacing: -0.3,
   },
   subtitle: {
-    fontSize: Typography.fontSize.md,
+    fontSize: Typography.fontSize.base,
     color: Colors.white,
     opacity: 0.9,
+    fontWeight: '500',
   },
   listContent: {
     flexGrow: 1,
-    paddingBottom: Spacing.xxl,
+    paddingBottom: Spacing['3xl'],
   },
   listHeader: {
-    padding: Spacing.md,
+    padding: Spacing.lg,
   },
   searchContainer: {
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.base,
   },
   searchInputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.white,
-    borderRadius: BorderRadius.medium,
-    paddingHorizontal: Spacing.md,
-    height: 48,
-    ...Shadows.small,
+    backgroundColor: Colors.background.elevated,
+    borderRadius: BorderRadius.xl,
+    paddingHorizontal: Spacing.base,
+    height: 52,
+    ...Shadows.md,
   },
   searchInput: {
     flex: 1,
-    marginLeft: Spacing.sm,
-    fontSize: Typography.fontSize.md,
-    color: Colors.textPrimary,
+    marginLeft: Spacing.md,
+    fontSize: Typography.fontSize.base,
+    color: Colors.text.primary,
+    fontWeight: '400',
   },
   filterContainer: {
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.base,
   },
   filterLabel: {
     fontSize: Typography.fontSize.sm,
     fontWeight: '600',
-    color: Colors.textSecondary,
-    marginBottom: Spacing.xs,
+    color: Colors.text.secondary,
+    marginBottom: Spacing.sm,
+    letterSpacing: 0.2,
   },
   radiusOptions: {
     flexDirection: 'row',
-    gap: Spacing.xs,
+    gap: Spacing.sm,
   },
   radiusOption: {
-    paddingVertical: Spacing.xs,
-    paddingHorizontal: Spacing.sm,
-    borderRadius: BorderRadius.round,
-    backgroundColor: Colors.backgroundSecondary,
+    paddingVertical: Spacing.sm,
+    paddingHorizontal: Spacing.md,
+    borderRadius: BorderRadius.full,
+    backgroundColor: Colors.background.elevated,
+    ...Shadows.xs,
   },
   radiusOptionActive: {
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.primary[500],
+    ...Shadows.primary,
   },
   radiusOptionText: {
     fontSize: Typography.fontSize.sm,
-    color: Colors.textSecondary,
-    fontWeight: '500',
+    color: Colors.text.secondary,
+    fontWeight: '600',
   },
   radiusOptionTextActive: {
     color: Colors.white,
   },
   resultsCount: {
     fontSize: Typography.fontSize.sm,
-    color: Colors.textMuted,
+    color: Colors.text.tertiary,
+    fontWeight: '500',
+    marginTop: Spacing.sm,
   },
   row: {
-    paddingHorizontal: Spacing.sm,
+    paddingHorizontal: Spacing.md,
   },
   productWrapper: {
     flex: 1,
     maxWidth: '50%',
   },
   footer: {
-    padding: Spacing.md,
+    padding: Spacing.lg,
   },
 });
 

@@ -1,5 +1,5 @@
 /**
- * Header Component
+ * Header Component - Premium Modern Design
  * Screen header with back button, title, and actions
  */
 
@@ -15,7 +15,7 @@ import {
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors, Typography, Spacing, Shadows } from '../../theme';
+import { Colors, Typography, Spacing, Shadows, BorderRadius } from '../../theme';
 
 interface HeaderProps {
   title?: string;
@@ -29,6 +29,7 @@ interface HeaderProps {
   rightComponent?: React.ReactNode;
   transparent?: boolean;
   style?: ViewStyle;
+  variant?: 'default' | 'large';
 }
 
 const Header: React.FC<HeaderProps> = ({
@@ -43,6 +44,7 @@ const Header: React.FC<HeaderProps> = ({
   rightComponent,
   transparent = false,
   style,
+  variant = 'default',
 }) => {
   const navigation = useNavigation();
 
@@ -60,7 +62,7 @@ const Header: React.FC<HeaderProps> = ({
     <View style={[styles.container, transparent && styles.transparent, style]}>
       <StatusBar
         barStyle={transparent ? 'light-content' : 'dark-content'}
-        backgroundColor={transparent ? 'transparent' : Colors.white}
+        backgroundColor={transparent ? 'transparent' : Colors.background.primary}
         translucent={transparent}
       />
       <View style={styles.content}>
@@ -68,15 +70,15 @@ const Header: React.FC<HeaderProps> = ({
         <View style={styles.leftSection}>
           {showLeftButton && (
             <TouchableOpacity
-              style={styles.iconButton}
+              style={[styles.iconButton, !transparent && styles.iconButtonBg]}
               onPress={showBack ? handleBackPress : onLeftIconPress}
               accessibilityLabel={showBack ? 'Go back' : 'Menu'}
               accessibilityRole="button"
             >
               <Ionicons
-                name={leftIcon || 'arrow-back'}
-                size={24}
-                color={transparent ? Colors.white : Colors.textPrimary}
+                name={leftIcon || 'chevron-back'}
+                size={22}
+                color={transparent ? Colors.white : Colors.text.primary}
               />
             </TouchableOpacity>
           )}
@@ -86,7 +88,11 @@ const Header: React.FC<HeaderProps> = ({
         <View style={styles.centerSection}>
           {title && (
             <Text
-              style={[styles.title, transparent && styles.titleTransparent]}
+              style={[
+                styles.title, 
+                transparent && styles.titleTransparent,
+                variant === 'large' && styles.titleLarge
+              ]}
               numberOfLines={1}
             >
               {title}
@@ -108,14 +114,14 @@ const Header: React.FC<HeaderProps> = ({
             rightComponent
           ) : rightIcon ? (
             <TouchableOpacity
-              style={styles.iconButton}
+              style={[styles.iconButton, !transparent && styles.iconButtonBg]}
               onPress={onRightIconPress}
               accessibilityRole="button"
             >
               <Ionicons
                 name={rightIcon}
-                size={24}
-                color={transparent ? Colors.white : Colors.textPrimary}
+                size={22}
+                color={transparent ? Colors.white : Colors.text.primary}
               />
             </TouchableOpacity>
           ) : (
@@ -127,18 +133,18 @@ const Header: React.FC<HeaderProps> = ({
   );
 };
 
-const STATUSBAR_HEIGHT = Platform.OS === 'ios' ? 44 : StatusBar.currentHeight || 24;
+const STATUSBAR_HEIGHT = Platform.OS === 'ios' ? 50 : StatusBar.currentHeight || 24;
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.background.primary,
     paddingTop: STATUSBAR_HEIGHT,
-    ...Shadows.small,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border.light,
   },
   transparent: {
     backgroundColor: 'transparent',
-    shadowOpacity: 0,
-    elevation: 0,
+    borderBottomWidth: 0,
     position: 'absolute',
     top: 0,
     left: 0,
@@ -150,7 +156,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     height: 56,
-    paddingHorizontal: Spacing.xs,
+    paddingHorizontal: Spacing.sm,
   },
   leftSection: {
     flex: 1,
@@ -170,28 +176,35 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   iconButton: {
-    width: 48,
-    height: 48,
+    width: 40,
+    height: 40,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 24,
+    borderRadius: BorderRadius.lg,
+  },
+  iconButtonBg: {
+    backgroundColor: Colors.background.secondary,
   },
   iconPlaceholder: {
-    width: 48,
-    height: 48,
+    width: 40,
+    height: 40,
   },
   title: {
     fontSize: Typography.fontSize.lg,
-    fontWeight: '600',
-    color: Colors.textPrimary,
+    fontWeight: '700',
+    color: Colors.text.primary,
     textAlign: 'center',
+    letterSpacing: -0.3,
+  },
+  titleLarge: {
+    fontSize: Typography.fontSize.xl,
   },
   titleTransparent: {
     color: Colors.white,
   },
   subtitle: {
     fontSize: Typography.fontSize.sm,
-    color: Colors.textSecondary,
+    color: Colors.text.tertiary,
     marginTop: 2,
   },
   subtitleTransparent: {

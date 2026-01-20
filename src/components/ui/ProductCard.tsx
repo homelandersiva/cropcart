@@ -1,6 +1,6 @@
 /**
- * Product Card Component
- * Display product in grid/list view
+ * Product Card Component - Premium Modern Design
+ * Display product in grid/list view with refined styling
  */
 
 import React from 'react';
@@ -62,7 +62,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
         accessibilityLabel={productName}
       >
         <Image
-          source={{ uri: product.image || PLACEHOLDER_IMAGE }}
+          source={{ uri: product.imageUrl || PLACEHOLDER_IMAGE }}
           style={styles.horizontalImage}
         />
         <View style={styles.horizontalContent}>
@@ -76,7 +76,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
             <Text style={styles.price}>{formatPrice(product.price)}/{product.unit}</Text>
             {showDistance && product.distance && (
               <View style={styles.distanceContainer}>
-                <Ionicons name="location-outline" size={14} color={Colors.textMuted} />
+                <Ionicons name="location-outline" size={14} color={Colors.text.tertiary} />
                 <Text style={styles.distance}>{formatDistance(product.distance)}</Text>
               </View>
             )}
@@ -104,7 +104,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
     >
       <View style={styles.imageContainer}>
         <Image
-          source={{ uri: product.image || PLACEHOLDER_IMAGE }}
+          source={{ uri: product.imageUrl || PLACEHOLDER_IMAGE }}
           style={styles.image}
         />
         {isOutOfStock && (
@@ -122,7 +122,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
             accessibilityLabel="Add to cart"
             accessibilityRole="button"
           >
-            <Ionicons name="add" size={20} color={Colors.white} />
+            <Ionicons name="add" size={20} color={Colors.text.inverse} />
           </TouchableOpacity>
         )}
       </View>
@@ -136,7 +136,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
         </View>
         {showDistance && product.distance && (
           <View style={styles.distanceContainer}>
-            <Ionicons name="location-outline" size={12} color={Colors.textMuted} />
+            <Ionicons name="location-outline" size={12} color={Colors.text.tertiary} />
             <Text style={styles.distance}>{formatDistance(product.distance)}</Text>
           </View>
         )}
@@ -151,18 +151,19 @@ const ProductCard: React.FC<ProductCardProps> = ({
 };
 
 const styles = StyleSheet.create({
-  // Grid Card
+  // Grid Card - Premium Design
   container: {
-    backgroundColor: Colors.white,
-    borderRadius: BorderRadius.large,
+    backgroundColor: Colors.background.elevated,
+    borderRadius: BorderRadius['2xl'],
     overflow: 'hidden',
-    ...Shadows.small,
+    ...Shadows.md,
     flex: 1,
     margin: Spacing.xs,
   },
   imageContainer: {
     position: 'relative',
     aspectRatio: 1,
+    backgroundColor: Colors.neutral[100],
   },
   image: {
     width: '100%',
@@ -171,35 +172,37 @@ const styles = StyleSheet.create({
   },
   outOfStockOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: 'rgba(15, 23, 42, 0.6)',
     justifyContent: 'center',
     alignItems: 'center',
   },
   outOfStockText: {
     color: Colors.white,
     fontSize: Typography.fontSize.sm,
-    fontWeight: '600',
+    fontWeight: '700',
+    letterSpacing: 0.5,
   },
   addButton: {
     position: 'absolute',
-    right: Spacing.xs,
-    bottom: Spacing.xs,
-    backgroundColor: Colors.primary,
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    right: Spacing.sm,
+    bottom: Spacing.sm,
+    backgroundColor: Colors.primary[500],
+    width: 36,
+    height: 36,
+    borderRadius: BorderRadius.lg,
     justifyContent: 'center',
     alignItems: 'center',
-    ...Shadows.small,
+    ...Shadows.md,
   },
   content: {
-    padding: Spacing.sm,
+    padding: Spacing.md,
   },
   name: {
-    fontSize: Typography.fontSize.md,
+    fontSize: Typography.fontSize.base,
     fontWeight: '600',
-    color: Colors.textPrimary,
-    marginBottom: 4,
+    color: Colors.text.primary,
+    marginBottom: Spacing.xs,
+    letterSpacing: -0.2,
   },
   priceRow: {
     flexDirection: 'row',
@@ -208,62 +211,71 @@ const styles = StyleSheet.create({
   price: {
     fontSize: Typography.fontSize.lg,
     fontWeight: '700',
-    color: Colors.primary,
+    color: Colors.primary[600],
   },
   unit: {
     fontSize: Typography.fontSize.sm,
-    color: Colors.textMuted,
+    color: Colors.text.tertiary,
+    fontWeight: '500',
   },
   distanceContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 4,
+    marginTop: Spacing.xs,
+    backgroundColor: Colors.neutral[100],
+    paddingHorizontal: Spacing.sm,
+    paddingVertical: Spacing['2xs'],
+    borderRadius: BorderRadius.full,
+    alignSelf: 'flex-start',
   },
   distance: {
     fontSize: Typography.fontSize.xs,
-    color: Colors.textMuted,
-    marginLeft: 2,
+    color: Colors.text.secondary,
+    marginLeft: 3,
+    fontWeight: '500',
   },
   farmer: {
     fontSize: Typography.fontSize.xs,
-    color: Colors.textSecondary,
-    marginTop: 4,
+    color: Colors.text.tertiary,
+    marginTop: Spacing.xs,
+    fontWeight: '500',
   },
   description: {
     fontSize: Typography.fontSize.sm,
-    color: Colors.textSecondary,
-    lineHeight: 18,
+    color: Colors.text.secondary,
+    lineHeight: 20,
   },
 
-  // Horizontal Card
+  // Horizontal Card - Premium Design
   horizontalContainer: {
     flexDirection: 'row',
-    backgroundColor: Colors.white,
-    borderRadius: BorderRadius.large,
+    backgroundColor: Colors.background.elevated,
+    borderRadius: BorderRadius['2xl'],
     overflow: 'hidden',
-    ...Shadows.small,
-    marginBottom: Spacing.sm,
+    ...Shadows.md,
+    marginBottom: Spacing.md,
   },
   horizontalImage: {
-    width: 100,
-    height: 100,
+    width: 110,
+    height: 110,
     resizeMode: 'cover',
+    backgroundColor: Colors.neutral[100],
   },
   horizontalContent: {
     flex: 1,
-    padding: Spacing.sm,
+    padding: Spacing.md,
     justifyContent: 'center',
   },
   horizontalFooter: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 4,
+    marginTop: Spacing.xs,
   },
   horizontalBadge: {
     position: 'absolute',
-    top: Spacing.xs,
-    right: Spacing.xs,
+    top: Spacing.sm,
+    right: Spacing.sm,
   },
 });
 
